@@ -5,7 +5,7 @@ namespace Gift
 {
     public partial class MainWindow : System.Windows.Window
     {
-        private const int DurationMilliseconds = 5 * 1000;
+        private const int DurationMilliseconds = 10 * 1000;
 
         public MainWindow()
         {
@@ -35,7 +35,7 @@ namespace Gift
 
             var timer = new DispatcherTimer(DispatcherPriority.ApplicationIdle)
             {
-                Interval = TimeSpan.FromMilliseconds(250)
+                Interval = TimeSpan.FromMilliseconds(260)
             };
 
             timer.Tick += OnTimerOnTick;
@@ -55,33 +55,28 @@ namespace Gift
                     return;
                 }
 
-                var particleCount = (int) (50 * (timeLeft / DurationMilliseconds));
-                HandyControl.Controls.ConfettiCannon.Fire(new HandyControl.Controls.ConfettiCannon.Options
+                var intensity = timeLeft / DurationMilliseconds;
+                var burstCount = random.Next(2, 4);
+
+                for (var i = 0; i < burstCount; i++)
                 {
-                    StartVelocity = 30,
-                    Spread = 360,
-                    Ticks = 60,
-                    ParticleCount = particleCount,
-                    Origin = new Point
+                    HandyControl.Controls.ConfettiCannon.Fire(new HandyControl.Controls.ConfettiCannon.Options
                     {
-                        X = RandomInRange(random, 0.1, 0.3),
-                        Y = random.NextDouble() - 0.2
-                    },
-                    Token = "MainWindow"
-                });
-                HandyControl.Controls.ConfettiCannon.Fire(new HandyControl.Controls.ConfettiCannon.Options
-                {
-                    StartVelocity = 30,
-                    Spread = 360,
-                    Ticks = 60,
-                    ParticleCount = particleCount,
-                    Origin = new Point
-                    {
-                        X = RandomInRange(random, 0.7, 0.9),
-                        Y = random.NextDouble() - 0.2
-                    },
-                    Token = "MainWindow"
-                });
+                        StartVelocity = RandomInRange(random, 24, 48),
+                        Spread = RandomInRange(random, 220, 360),
+                        Ticks = random.Next(60, 105),
+                        ParticleCount = random.Next(35, 90) + (int) (80 * intensity),
+                        Decay = RandomInRange(random, 0.88, 0.96),
+                        Scalar = RandomInRange(random, 0.7, 1.45),
+                        Drift = RandomInRange(random, -0.6, 0.6),
+                        Origin = new Point
+                        {
+                            X = RandomInRange(random, 0.05, 0.95),
+                            Y = RandomInRange(random, -0.25, 0.45)
+                        },
+                        Token = "MainWindow"
+                    });
+                }
             }
         }
 
